@@ -3,7 +3,10 @@ import httpx, streamlit as st
 import llm
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
-API = os.getenv("API_URL", "http://localhost:8000")
+try
+    API = st.secrets["API_URL"]
+except Exception:
+    API = os.getenv("API_URL", "http://localhost:8000")
 st.set_page_config(page_title="Twiggy Genie", layout="wide")
 s = st.session_state
 s.setdefault("log", [])
