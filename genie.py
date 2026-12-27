@@ -3,7 +3,7 @@ import httpx, streamlit as st
 import llm
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
-try
+try:
     API = st.secrets["API_URL"]
 except Exception:
     API = os.getenv("API_URL", "http://localhost:8000")
