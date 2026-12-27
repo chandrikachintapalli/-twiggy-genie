@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: twiggy-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk: {name: data, mountPath: /var/data, sizeGB: 1}
+    envVars: [{key: DB_PATH, value: /var/data/twiggy.db}]
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    dockerCommand: sh -c "streamlit run genie.py --server.port $PORT --server.address 0.0.0.0"
+    envVars: [{key: API_URL, sync: false}, {key: GEMINI_API_KEY, sync: false}, {key: GEMINI_MODEL, value: gemini-3.8-flash}]
